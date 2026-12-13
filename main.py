@@ -44,6 +44,10 @@ def render() -> str:
         raise ValueError(f"the call is {len(line)} chars, over {MAX_CHARS}")
     if "$" not in line:
         raise ValueError("the call must name an exact dollar figure")
+    if "Friday" not in line:
+        raise ValueError("the call must date itself to the Friday")
+    if line.count("$") < 2:
+        raise ValueError("the call needs a price and a level it trades against")
     return line
 
 
